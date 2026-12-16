@@ -1,0 +1,13 @@
+{
+  "network": "testnet",
+  "operation": "27005268298588162",
+  "destination": "GDMWNXINI5QYB6IA4WQRN57HEQE276CEML5X4RDWOWKO776UUUYSQJJF",
+  "asset": "native",
+  "amount": "2.375",
+  "memo": "invoice-2f6d4fbbd830",
+  "transaction": "0e381ddcd6a30cb48fb8c1470a7fe5c9fd04afa682d4174bfe8108fcc7493416",
+  "createdAt": "2026-12-16T22:58:44Z",
+  "feeStroops": "200",
+  "funding": "Friendbot testnet faucet",
+  "cashSpent": "0"
+}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Match a Stellar payment to an invoice with exact amounts, recipients, assets and memo checks.">
+  <title>Invoice Lens · Stellar payment receipts</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header><a class="brand" href="./">◈ Invoice Lens</a><a href="https://github.com/hampaci/stellar-invoice-lens" target="_blank" rel="noopener">Source ↗</a></header>
+  <main>
+    <section class="intro">
+      <p class="eyebrow">STELLAR PAYMENT RECEIPTS</p>
+      <h1>Did this payment<br>settle your invoice?</h1>
+      <p>Compare an on-chain payment with the recipient, asset, amount and reference you expected.</p>
+    </section>
+    <div class="layout">
+      <section class="panel">
+        <div class="section-title"><h2>Invoice details</h2><button type="button" id="sample" class="quiet">Load Testnet example</button></div>
+        <form id="invoice">
+          <div class="pair">
+            <div><label for="network">Network</label><select id="network"><option value="testnet">Testnet · demo funds</option><option value="mainnet">Mainnet · live records</option></select></div>
+            <div><label for="operation">Payment operation ID</label><input id="operation" required inputmode="numeric" placeholder="27005268298588162" pattern="[1-9][0-9]{0,19}"></div>
+          </div>
+          <label for="destination">Expected recipient</label>
+          <input id="destination" required placeholder="G…" spellcheck="false" autocomplete="off">
+          <div class="pair">
+            <div><label for="amount">Exact amount</label><input id="amount" required inputmode="decimal" placeholder="2.375" autocomplete="off"></div>
+            <div><label for="asset">Asset</label><select id="asset"><option value="native">XLM</option><option value="issued">Issued token</option></select></div>
+          </div>
+          <div id="token-fields" hidden>
+            <label for="code">Token code</label><input id="code" placeholder="USDC" maxlength="12">
+            <label for="issuer">Token issuer</label><input id="issuer" placeholder="G…" spellcheck="false" autocomplete="off">
+          </div>
+          <label for="memo">Expected text memo <span>Optional</span></label>
+          <input id="memo" placeholder="Invoice reference" autocomplete="off">
+          <p class="hint">Use the operation ID for the specific payment inside a transaction. Token checks include the issuer.</p>
+          <div class="actions"><button id="verify" type="submit">Verify payment</button><button type="reset" class="quiet">Clear</button></div>
+        </form>
+      </section>
+      <aside>
+        <section id="result" class="panel result" aria-live="polite">
+          <p class="eyebrow">VERIFICATION</p>
+          <h2 id="status">Ready to check</h2>
+          <p id="message">Load the example to verify an actual faucet-funded Testnet payment.</p>
+          <div id="receipt" hidden>
+            <dl id="facts"></dl>
+            <a id="explorer" target="_blank" rel="noopener">View transaction ↗</a>
+            <button id="download" class="quiet" type="button">Download receipt JSON</button>
+          </div>
+        </section>
+        <section class="panel notes">
+          <h2>A receipt you can check</h2>
+          <p>The app reads Stellar Horizon. It checks a successful direct payment and its transaction, then compares the invoice fields.</p>
+          <p>Use the exported operation key to track receipts already credited in your accounting system. This app keeps no receipt history.</p>
+          <p>Path payments, contract transfers and muxed recipients need additional checks and are outside this version.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <footer>Wallet-free verification. Invoice fields are processed in this tab. The selected operation and transaction IDs are sent to Stellar Horizon.</footer>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
